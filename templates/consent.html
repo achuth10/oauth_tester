@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Authorization Required - OAuth Test Provider{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <i class="fas fa-shield-alt fa-3x text-warning mb-3"></i>
+                    <h3 class="card-title fw-bold">Authorization Required</h3>
+                    <p class="text-muted">{{ client.client_name }} is requesting access to your account</p>
+                </div>
+
+                <div class="alert alert-info" role="alert">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-info-circle fa-2x me-3"></i>
+                        <div>
+                            <h6 class="alert-heading mb-1">Application Details</h6>
+                            <strong>{{ client.client_name }}</strong> wants to access your account information.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="fw-bold mb-3">
+                        <i class="fas fa-key me-2"></i>
+                        Requested Permissions:
+                    </h6>
+                    <div class="list-group">
+                        {% for scope in scopes %}
+                            {% if scope == "openid" %}
+                                <div class="list-group-item">
+                                    <i class="fas fa-id-card text-primary me-2"></i>
+                                    <strong>Identity verification</strong>
+                                    <br><small class="text-muted">Confirm your identity</small>
+                                </div>
+                            {% elif scope == "profile" %}
+                                <div class="list-group-item">
+                                    <i class="fas fa-user text-success me-2"></i>
+                                    <strong>Profile information</strong>
+                                    <br><small class="text-muted">Access your basic profile (name, username)</small>
+                                </div>
+                            {% elif scope == "email" %}
+                                <div class="list-group-item">
+                                    <i class="fas fa-envelope text-info me-2"></i>
+                                    <strong>Email address</strong>
+                                    <br><small class="text-muted">Access your email address</small>
+                                </div>
+                            {% else %}
+                                <div class="list-group-item">
+                                    <i class="fas fa-cog text-secondary me-2"></i>
+                                    <strong>{{ scope }}</strong>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <form method="post">
+                    <input type="hidden" name="client_id" value="{{ client_id }}">
+                    <input type="hidden" name="redirect_uri" value="{{ redirect_uri }}">
+                    <input type="hidden" name="scope" value="{{ scope }}">
+                    <input type="hidden" name="response_type" value="{{ response_type }}">
+                    {% if state %}
+                        <input type="hidden" name="state" value="{{ state }}">
+                    {% endif %}
+                    {% if code_challenge %}
+                        <input type="hidden" name="code_challenge" value="{{ code_challenge }}">
+                    {% endif %}
+                    {% if code_challenge_method %}
+                        <input type="hidden" name="code_challenge_method" value="{{ code_challenge_method }}">
+                    {% endif %}
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" name="action" value="approve" class="btn btn-success btn-lg">
+                            <i class="fas fa-check me-2"></i>
+                            Allow Access
+                        </button>
+                        <button type="submit" name="action" value="deny" class="btn btn-outline-danger">
+                            <i class="fas fa-times me-2"></i>
+                            Deny
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-4 p-3 bg-light rounded">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle me-1"></i>
+                        By clicking "Allow Access", you authorize {{ client.client_name }} to access the requested information from your account. You can revoke this access at any time from your account settings.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - OAuth Test Provider{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <div class="position-relative d-inline-block">
+                        <i class="fas fa-user-circle fa-5x text-primary"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+                            <i class="fas fa-check"></i>
+                        </span>
+                    </div>
+                    <h3 class="card-title fw-bold mt-3">{{ user.first_name }} {{ user.last_name }}</h3>
+                    <p class="text-muted">@{{ user.username }}</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fas fa-user text-primary me-2"></i>
+                                    Personal Information
+                                </h6>
+                                <div class="mt-3">
+                                    <div class="mb-2">
+                                        <small class="text-muted">First Name</small>
+                                        <div class="fw-bold">{{ user.first_name or 'Not provided' }}</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <small class="text-muted">Last Name</small>
+                                        <div class="fw-bold">{{ user.last_name or 'Not provided' }}</div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <small class="text-muted">Username</small>
+                                        <div class="fw-bold">{{ user.username }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fas fa-envelope text-success me-2"></i>
+                                    Contact Information
+                                </h6>
+                                <div class="mt-3">
+                                    <div class="mb-2">
+                                        <small class="text-muted">Email Address</small>
+                                        <div class="fw-bold">{{ user.email }}</div>
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-check me-1"></i>
+                                            Verified
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-light mb-4">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="fas fa-info-circle text-info me-2"></i>
+                            Account Information
+                        </h6>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="mb-2">
+                                    <small class="text-muted">Account Status</small>
+                                    <div>
+                                        {% if user.is_active %}
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check me-1"></i>
+                                                Active
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-danger">
+                                                <i class="fas fa-times me-1"></i>
+                                                Inactive
+                                            </span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-2">
+                                    <small class="text-muted">Member Since</small>
+                                    <div class="fw-bold">
+                                        {% if user.created_at %}
+                                            {{ user.created_at.strftime('%B %d, %Y') }}
+                                        {% else %}
+                                            Not available
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-primary">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="fas fa-cogs text-primary me-2"></i>
+                            OAuth Integration
+                        </h6>
+                        <p class="card-text text-muted">
+                            This account can be used for OAuth authentication with external applications.
+                            Your profile information may be shared with authorized applications.
+                        </p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <small class="text-muted">User ID</small>
+                                <div class="fw-bold font-monospace">{{ user.id }}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted">Supported Scopes</small>
+                                <div>
+                                    <span class="badge bg-primary me-1">openid</span>
+                                    <span class="badge bg-primary me-1">profile</span>
+                                    <span class="badge bg-primary">email</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="/auth/logout" class="btn btn-outline-danger">
+                        <i class="fas fa-sign-out-alt me-2"></i>
+                        Sign Out
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
