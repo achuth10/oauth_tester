@@ -95,7 +95,7 @@ async def authorize_endpoint(
             error_params["state"] = state
 
         error_url = f"{redirect_uri}?{urlencode(error_params)}"
-        return RedirectResponse(url=error_url)
+        return RedirectResponse(url=error_url, status_code=302)
 
     # Check if user is logged in
     try:
@@ -119,7 +119,7 @@ async def authorize_endpoint(
     except HTTPException:
         # User not logged in, redirect to login with return URL
         login_url = f"/auth/login?{urlencode({'redirect_uri': request.url})}"
-        return RedirectResponse(url=login_url)
+        return RedirectResponse(url=login_url, status_code=302)
 
 
 @oauth_router.post("/authorize")
@@ -156,7 +156,7 @@ async def authorize_consent(
         logger.error("User not authenticated during consent")
         # Redirect to login if not authenticated
         login_url = f"/auth/login?{urlencode({'redirect_uri': request.url})}"
-        return RedirectResponse(url=login_url)
+        return RedirectResponse(url=login_url, status_code=302)
 
     # Handle denial
     if action == "deny":
@@ -168,7 +168,7 @@ async def authorize_consent(
             error_params["state"] = state
 
         error_url = f"{redirect_uri}?{urlencode(error_params)}"
-        return RedirectResponse(url=error_url)
+        return RedirectResponse(url=error_url, status_code=302)
 
     # Handle approval
     if action == "approve":
@@ -210,7 +210,7 @@ async def authorize_consent(
 
         response_url = f"{redirect_uri}?{urlencode(response_params)}"
         logger.info(f"Redirecting to: {response_url}")
-        return RedirectResponse(url=response_url)
+        return RedirectResponse(url=response_url, status_code=302)
 
     raise HTTPException(status_code=400, detail="Invalid action")
 
